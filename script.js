@@ -237,16 +237,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalOverlay = document.querySelector('.modal-overlay');
     const modalClose = document.querySelector('.modal-close');
     const viewReportBtns = document.querySelectorAll('.view-report-btn');
-    const marketingReport = document.getElementById('marketingReport');
+    const actividadReport = document.getElementById('actividadReport');
     const ventasReport = document.getElementById('ventasReport');
 
     function openModal(reportType) {
-        if (reportType === 'marketing') {
-            marketingReport.style.display = 'block';
-            ventasReport.style.display = 'none';
+        if (reportType === 'actividad') {
+            if (actividadReport) actividadReport.style.display = 'block';
+            if (ventasReport) ventasReport.style.display = 'none';
         } else if (reportType === 'ventas') {
-            marketingReport.style.display = 'none';
-            ventasReport.style.display = 'block';
+            if (actividadReport) actividadReport.style.display = 'none';
+            if (ventasReport) ventasReport.style.display = 'block';
         }
         reportModal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -314,44 +314,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatResponses = {
         // 1. ¿Qué hace exactamente nuestro negocio?
         queHacemos: [
-            "Somos una consultora especializada en instalar ecosistemas completos de datos y ventas para negocios que venden servicios de ticket medio/alto. Conectamos Ads (Meta/TikTok), Leads, Llamadas telefónicas, Videoconferencias, Pipelines de CRM (GoHighLevel o sistemas propios), Automatizaciones con IA y Dashboards y reportes inteligentes. Todo en un solo sistema centralizado.",
+            "Somos una consultora especializada en instalar ecosistemas completos de datos y ventas para negocios que venden servicios de ticket medio/alto. Conectamos Leads, Llamadas telefónicas, Videoconferencias, Pipelines de CRM (GoHighLevel o sistemas propios), Automatizaciones con IA y Dashboards y reportes inteligentes. Todo en un solo sistema centralizado.",
             "Nuestro objetivo es darte claridad de qué está pasando en tu área comercial, control de tus vendedores y procesos, y datos reales para saber por qué venden o no venden.",
-            "Conectamos todo tu ecosistema comercial: desde los ads hasta el CRM, pasando por cada llamada y videollamada, para que tengas visibilidad total de tu proceso de ventas."
+            "Conectamos todo tu ecosistema comercial: desde los leads hasta el CRM, pasando por cada llamada y videollamada, para que tengas visibilidad total de tu proceso de ventas."
         ],
         
         // 2. Resultado final para el cliente
         resultado: [
             "El resultado es que sabrás exactamente qué hace cada vendedor con cada lead. Verás en tiempo real: cuántas llamadas realizaron, cuántas veces contactaron a un lead, cuánto duró cada llamada, si siguieron el guion de ventas, si preguntaron presupuesto, urgencia, objeciones, etc.",
-            "Tendrás todas las videollamadas y llamadas analizadas por IA con más de 40 parámetros comerciales. Sabrás por qué no están cerrando ventas (datos, no suposiciones) y podrás aumentar ventas sin aumentar el presupuesto en ads, sino corrigiendo el proceso comercial.",
+            "Tendrás todas las videollamadas y llamadas analizadas por IA con más de 40 parámetros comerciales. Sabrás por qué no están cerrando ventas (datos, no suposiciones) y podrás aumentar ventas corrigiendo el proceso comercial.",
             "Nuestra IA analiza cada llamada con más de 40 parámetros comerciales. Nuestro sistema te muestra qué hacen tus vendedores, sin que tengas que preguntar."
         ],
         
         // 3. Tipo de clientes
         clientes: [
-            "Ayudamos únicamente a negocios que tienen flujo constante de leads, ya invierten mínimo 500 USD al mes en ads, tienen equipo comercial (asesores, closers, SDRs) y venden servicios como inmobiliarias, agencias de viaje, coaching de alto ticket, consultoras, SaaS con ventas consultivas.",
-            "No trabajamos con emprendedores sin leads, negocios sin inversión en publicidad, personas que buscan marketing barato o community managers, negocios sin equipo comercial, o quienes no tienen capacidad de implementar procesos.",
+            "Ayudamos únicamente a negocios que tienen flujo constante de leads, tienen equipo comercial (asesores, closers, SDRs) y venden servicios como inmobiliarias, agencias de viaje, coaching de alto ticket, consultoras, SaaS con ventas consultivas.",
+            "No trabajamos con emprendedores sin leads, personas que buscan marketing barato o community managers, negocios sin equipo comercial, o quienes no tienen capacidad de implementar procesos.",
             "Trabajamos solo con negocios que ya tienen flujo de leads. No hacemos marketing; optimizamos lo que ya tienes."
         ],
         
         // 4. ¿Qué entregamos exactamente?
         entregamos: [
-            "Entregamos un ecosistema de datos integrado que conecta ads → leads → llamadas → videollamadas → CRM. Un panel central donde se ve todo, seguimiento automático de cada lead, auditoría automática de llamadas con grabación, transcripción y análisis por IA con más de 40 parámetros comerciales.",
+            "Entregamos un ecosistema de datos integrado que conecta leads → llamadas → videollamadas → CRM. Un panel central donde se ve todo, seguimiento automático de cada lead, auditoría automática de llamadas con grabación, transcripción y análisis por IA con más de 40 parámetros comerciales.",
             "También entregamos auditoría automática de reuniones (Zoom/Meet) con transcripción y análisis por IA, actualización automática del CRM (cambiamos etapas según lo que pasó en la llamada, marcamos leads como calificados automáticamente, actualizamos campos de presupuesto, urgencia, decisión, objeciones).",
-            "Incluimos auditoría automática de Ads (identifica campañas que traen compradores vs curiosos, recomienda dónde invertir, señala anuncios que traen leads basura) y reportería inteligente con dashboards en tiempo real, alertas automáticas, resúmenes semanales y chat para 'hablar con los datos'.",
+            "Incluimos reportería inteligente con dashboards en tiempo real, alertas automáticas, resúmenes semanales y chat para 'hablar con los datos'.",
             "Actualizamos tu CRM automáticamente según lo que pasó en la llamada. Te decimos exactamente por qué tu equipo no está cerrando."
         ],
         
         // 5. ¿Qué NO hacemos?
         noHacemos: [
-            "No somos una agencia de marketing tradicional. No hacemos contenido ni community management, no manejamos redes sociales, no montamos campañas de ads (a menos que se negocie aparte), no generamos leads desde cero.",
+            "No somos una agencia de marketing tradicional. No hacemos contenido ni community management, no manejamos redes sociales, no generamos leads desde cero.",
             "No trabajamos si facturan menos de 5k USD, no trabajamos con personas sin equipo comercial, no hacemos implementaciones técnicas sin estrategia comercial. El objetivo es darte control total de tu proceso comercial.",
-            "No hacemos marketing; optimizamos lo que ya tienes. No trabajamos con negocios sin flujo de leads o sin inversión en publicidad."
+            "No hacemos marketing; optimizamos lo que ya tienes. No trabajamos con negocios sin flujo de leads."
         ],
         
         // 6. Preguntas frecuentes - Operación
         operacion: {
             integracion: "Sí, nos conectamos con tu CRM (GoHighLevel o sistemas propios). La conexión se hace mediante APIs y webhooks. No es obligatorio tener GoHighLevel, trabajamos con diferentes sistemas de CRM.",
-            plataformas: "Integramos con Meta Ads, TikTok Ads, GoHighLevel, sistemas de CRM propios, Zoom, Google Meet, y sistemas de telefonía. Todo se conecta en un solo panel centralizado.",
+            plataformas: "Integramos con GoHighLevel, sistemas de CRM propios, Zoom, Google Meet, y sistemas de telefonía. Todo se conecta en un solo panel centralizado.",
             iaEscucha: "Sí, nuestra IA analiza todas las llamadas y videollamadas automáticamente. Puedes ver las transcripciones completas y el análisis detallado con más de 40 parámetros comerciales.",
             transcripciones: "Sí, todas las llamadas y videollamadas se transcriben automáticamente y puedes acceder a ellas en cualquier momento desde el dashboard.",
             crmNoActualiza: "Si tu equipo no actualiza el CRM, nuestro sistema lo hace automáticamente. Actualizamos etapas, campos, etiquetas según lo que pasa en las llamadas, sin necesidad de intervención manual.",
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Preguntas frecuentes - Alcances
         alcances: {
-            montarCampañas: "No montamos campañas de ads a menos que se negocie aparte. Nos enfocamos en optimizar lo que ya tienes y darte control de tu proceso comercial.",
+            montarCampañas: "No montamos campañas de marketing. Nos enfocamos en optimizar lo que ya tienes y darte control de tu proceso comercial.",
             traerLeads: "No generamos leads desde cero. Trabajamos con negocios que ya tienen flujo constante de leads y los ayudamos a optimizar su proceso para cerrar más ventas.",
             atenderConversaciones: "No atendemos conversaciones directamente. Nuestro sistema analiza y audita las conversaciones de tu equipo para darte insights y control."
         },
@@ -368,14 +368,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // Preguntas frecuentes - Resultados
         resultados: {
             tiempoResultados: "Los resultados se empiezan a ver desde la primera semana con los reportes automáticos. El análisis completo del proceso comercial toma aproximadamente 2-4 semanas para tener datos suficientes.",
-            duplicarVentas: "El objetivo es aumentar ventas sin aumentar el presupuesto en ads, corrigiendo el proceso comercial. Los resultados dependen de la implementación y seguimiento de las recomendaciones.",
+            duplicarVentas: "El objetivo es aumentar ventas corrigiendo el proceso comercial. Los resultados dependen de la implementación y seguimiento de las recomendaciones.",
             vendedoresNoSiguen: "Nuestro sistema identifica automáticamente si tus vendedores siguen el proceso. Te damos datos específicos de qué están haciendo mal y recomendaciones para corregirlo."
         },
         
         // Preguntas frecuentes - Requisitos
         requisitos: {
             ghl: "No es obligatorio tener GoHighLevel. Trabajamos con diferentes sistemas de CRM, incluyendo sistemas propios mediante APIs.",
-            inversionAds: "Requerimos que ya inviertas mínimo 500 USD al mes en ads. Trabajamos con negocios que ya tienen flujo de leads.",
+            inversionAds: "Trabajamos con negocios que ya tienen flujo constante de leads.",
             equipoComercial: "Sí, es necesario tener equipo comercial (asesores, closers, SDRs). No trabajamos con negocios sin equipo comercial."
         },
         
@@ -406,54 +406,6 @@ document.addEventListener('DOMContentLoaded', () => {
             "Tu mejor vendedor esta semana es Carlos Ramírez con una conversión del 10% y 11 reuniones realizadas."
         ],
         
-        // Respuestas variadas sobre anuncios
-        anuncios: [
-            "El anuncio ganador esta semana es el 'Video Testimonios' con 52 leads generados y un CPL de $1.19. Este anuncio tiene mejor retención porque conecta emocionalmente con el público objetivo mostrando casos de éxito reales.",
-            "El mejor rendimiento lo tiene el 'Anuncio de Simulador de Crédito' con 44 leads y CPL de $1.36. Funciona bien porque genera alta curiosidad y atrae a personas con intención real de inversión.",
-            "El anuncio 'Terreno en Preventa' está generando leads de alta calidad. Tiene un CPL de $1.45 y una tasa de conversión a reunión del 28%, superior al promedio.",
-            "El anuncio 'Video Tour 360' tiene bajo rendimiento con CPL de $2.09. Aunque es visualmente atractivo, no comunica claramente el beneficio y genera más curiosidad que intención real.",
-            "El anuncio 'Imagen Estática del Proyecto' tiene el peor CPL ($2.58) y cero leads calificados. Recomiendo pausarlo porque no está generando interés real en el público objetivo."
-        ],
-        
-        // Respuestas específicas sobre qué anuncio apagar
-        anuncioApagar: [
-            "Deberías apagar el anuncio 'Imagen Estática del Proyecto'. Tiene un CPL de $2.58 (muy por encima del promedio de $1.41), alto gasto en publicidad y un ROAS bajo. Además, no ha generado ningún lead calificado esta semana.",
-            "El anuncio 'Video Tour 360' es el que menos te rinde. Con un CPL de $2.09 y muy pocas conversaciones, está consumiendo presupuesto sin generar resultados. Su ROAS es el más bajo de todos tus anuncios activos.",
-            "Te recomiendo pausar el anuncio 'Imagen Estática'. Tiene alto costo por adquisición ($2.58), bajo ROAS y cero reuniones agendadas. Estás perdiendo dinero en este anuncio.",
-            "El anuncio que deberías apagar es el 'Tour 360'. Genera muchas vistas pero casi ninguna conversión real. Su tasa de cierre es prácticamente cero y el costo por lead es 48% más alto que el promedio."
-        ],
-        
-        // Respuestas sobre anuncios que no rinden
-        anuncioNoRinde: [
-            "El anuncio 'Imagen Estática del Proyecto' tiene el peor ROAS total esta semana. Con un gasto de $45 y solo 2 leads generados, tiene un ROAS de 0.8, muy por debajo del objetivo de 3.0.",
-            "El peor rendimiento lo tiene el 'Video Tour 360' con un ROAS de 1.2. Aunque genera leads, el costo por adquisición es demasiado alto y la tasa de conversión a venta es muy baja.",
-            "El anuncio que menos te rinde es 'Imagen Estática'. Tiene un ROAS de 0.9, lo que significa que por cada dólar invertido, solo recuperas $0.90. Estás perdiendo dinero con este anuncio.",
-            "El 'Tour 360' tiene el peor ROAS con 1.1. Genera leads pero de muy baja calidad, lo que hace que el costo por venta sea extremadamente alto comparado con otros anuncios."
-        ],
-        
-        // Respuestas sobre anuncios que traen personas que no asisten
-        anuncioNoAsisten: [
-            "El anuncio 'Video Tour 360' es el peor en asistencia. Genera 8 agendas pero solo 2 shows (25% de asistencia). Los leads que vienen de este anuncio no tienen suficiente compromiso.",
-            "El anuncio 'Imagen Estática' tiene la peor tasa de no-show. De 5 agendas generadas, solo 1 asistió (20% de asistencia). Este anuncio atrae curiosos, no compradores reales.",
-            "El anuncio que más personas que no asisten trae es el 'Tour 360'. Tiene una tasa de no-show del 75%, lo que indica que los leads no están realmente interesados en comprar.",
-            "El 'Anuncio de Imagen Estática' genera muchas agendas pero casi nadie asiste. Solo el 20% de las personas agendadas realmente se presentan a la reunión, lo que desperdicia tiempo del equipo."
-        ],
-        
-        // Respuestas sobre anuncios que traen leads que no compran
-        anuncioNoCompran: [
-            "El anuncio 'Video Tour 360' trae leads que no compran. Genera 8 agendas pero solo 1 cierre (12.5% de tasa de cierre). Los leads tienen curiosidad pero no intención real de compra.",
-            "El anuncio 'Imagen Estática' tiene el peor desempeño en cierres. De 5 agendas, cero cierres. Este anuncio atrae a personas que solo quieren información, no compradores.",
-            "El anuncio que más leads que no compran trae es el 'Tour 360'. Alto volumen de agendas pero muy bajo porcentaje de cierre (15%), lo que indica que los leads no están calificados.",
-            "El 'Anuncio de Imagen Estática' genera leads de baja calidad. Aunque algunos agendan reunión, ninguno cierra. Esto sugiere que el anuncio no está atrayendo al público objetivo correcto."
-        ],
-        
-        // Respuestas sobre mejor tasa de cierre
-        mejorTasaCierre: [
-            "El anuncio con la mejor tasa de cierre es 'Video Testimonios' con un 42% de conversión de agenda a cierre. De 17 reuniones agendadas, 7 cerraron. Este anuncio atrae compradores reales.",
-            "El 'Anuncio de Simulador de Crédito' tiene la mejor tasa de cierre con 38%. De 10 reuniones, 4 cerraron. Los leads que vienen de este anuncio están más calificados y listos para comprar.",
-            "El mejor anuncio en tasa de cierre es 'Video Testimonios' con 40%. Los testimonios generan confianza y atraen a personas que ya están decididas a invertir.",
-            "El 'Anuncio de Terreno en Preventa' tiene una excelente tasa de cierre del 35%. Los leads que vienen de este anuncio tienen alta intención de compra y cierran más rápido."
-        ],
         
         // Respuestas variadas sobre vendedores/closers
         vendedores: [
@@ -569,51 +521,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function getBotResponse(userMessage) {
         const message = userMessage.toLowerCase();
         
-        // Detectar preguntas específicas sobre qué anuncio apagar
-        if ((message.includes('anuncio') && (message.includes('apagar') || message.includes('pausar') || message.includes('quitar'))) ||
-            (message.includes('qué anuncio') && (message.includes('no rinde') || message.includes('mal') || message.includes('peor')))) {
-            const response = getRandomResponse(chatResponses.anuncioApagar);
-            responseHistory.push(response);
-            if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
-            return response;
-        }
-        
-        // Detectar preguntas sobre anuncios que no rinden
-        if (message.includes('anuncio') && (message.includes('no rinde') || message.includes('no funciona') || 
-            message.includes('peor rendimiento') || message.includes('peor roas'))) {
-            const response = getRandomResponse(chatResponses.anuncioNoRinde);
-            responseHistory.push(response);
-            if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
-            return response;
-        }
-        
-        // Detectar preguntas sobre anuncios que traen personas que no asisten
-        if (message.includes('anuncio') && (message.includes('no asisten') || message.includes('no-show') || 
-            message.includes('no se presentan') || message.includes('no vienen'))) {
-            const response = getRandomResponse(chatResponses.anuncioNoAsisten);
-            responseHistory.push(response);
-            if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
-            return response;
-        }
-        
-        // Detectar preguntas sobre anuncios que traen leads que no compran
-        if (message.includes('anuncio') && (message.includes('no compran') || message.includes('no cierran') || 
-            message.includes('no venden') || message.includes('no compra'))) {
-            const response = getRandomResponse(chatResponses.anuncioNoCompran);
-            responseHistory.push(response);
-            if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
-            return response;
-        }
-        
-        // Detectar preguntas sobre mejor tasa de cierre de anuncios
-        if (message.includes('anuncio') && (message.includes('mejor tasa') || message.includes('mejor cierre') || 
-            message.includes('mejor conversión'))) {
-            const response = getRandomResponse(chatResponses.mejorTasaCierre);
-            responseHistory.push(response);
-            if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
-            return response;
-        }
-        
         // Detectar preguntas sobre peor tasa de cierre de closers
         if ((message.includes('closer') || message.includes('vendedor')) && 
             (message.includes('peor tasa') || message.includes('peor cierre') || message.includes('peor conversión'))) {
@@ -657,17 +564,6 @@ document.addEventListener('DOMContentLoaded', () => {
             (message.includes('no-show') || message.includes('no asisten') || message.includes('no se presentan') || 
             message.includes('tasa de no-show'))) {
             const response = getRandomResponse(chatResponses.noShowAlto);
-            responseHistory.push(response);
-            if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
-            return response;
-        }
-        
-        // Detectar preguntas generales sobre anuncios (prioridad media)
-        if (message.includes('anuncio') || message.includes('ad') || message.includes('campaña') || 
-            message.includes('publicidad') || message.includes('ads') || message.includes('anuncios ganador') ||
-            message.includes('anuncios perdedor') || message.includes('mejor anuncio') || message.includes('peor anuncio') ||
-            message.includes('cpl') || message.includes('costo por lead')) {
-            const response = getRandomResponse(chatResponses.anuncios);
             responseHistory.push(response);
             if (responseHistory.length > MAX_HISTORY) responseHistory.shift();
             return response;
